@@ -1,0 +1,13 @@
+{
+  "itemGroup.villagerfactions": "Example Mod Tab",
+  "block.villagerfactions.example_block": "Example Block",
+  "item.villagerfactions.example_item": "Example Item",
+
+  "villagerfactions.configuration.title": "Villager Factions Configs",
+  "villagerfactions.configuration.section.villagerfactions.common.toml": "Villager Factions Configs",
+  "villagerfactions.configuration.section.villagerfactions.common.toml.title": "Villager Factions Configs",
+  "villagerfactions.configuration.items": "Item List",
+  "villagerfactions.configuration.logDirtBlock": "Log Dirt Block",
+  "villagerfactions.configuration.magicNumberIntroduction": "Magic Number Text",
+  "villagerfactions.configuration.magicNumber": "Magic Number"
+}
