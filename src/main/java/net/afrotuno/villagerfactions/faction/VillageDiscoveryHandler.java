@@ -18,17 +18,24 @@ public class VillageDiscoveryHandler {
     public static void onChunkLoad(ChunkEvent.Load event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
 
+        System.out.println("[DEBUG] Chunk cargado en " + event.getChunk().getPos());
+
         BlockPos chunkCenter = event.getChunk().getPos().getMiddleBlockPosition(level.getSeaLevel());
         PoiManager poiManager = level.getPoiManager();
 
-        poiManager.getInRange(
+        var pois = poiManager.getInRange(
                 holder -> holder.is(PoiTypes.MEETING),
                 chunkCenter,
                 SEARCH_RADIUS,
                 PoiManager.Occupancy.ANY
-        ).forEach(poiRecord -> {
+        ).toList();
+
+        System.out.println("[DEBUG] POIs MEETING encontrados en este chunk: " + pois.size());
+
+        pois.forEach(poiRecord -> {
             BlockPos bellPos = poiRecord.getPos();
             FactionData data = FactionData.get(level);
+            System.out.println("[DEBUG] POI en " + bellPos + " - ya registrado? " + data.hasVillageAt(bellPos));
             if (!data.hasVillageAt(bellPos)) {
                 discoverVillage(level, data, bellPos);
             }

@@ -22,6 +22,13 @@ public class ModAttachments {
                     .build()
     );
 
+    public static final Supplier<AttachmentType<UUID>> PLAYER_FACTION = ATTACHMENT_TYPES.register(
+            "player_faction",
+            () -> AttachmentType.builder(() -> Util.NIL_UUID)
+                    .serialize(UUIDUtil.CODEC)
+                    .build()
+    );
+
     public static void register(IEventBus modEventBus) {
         ATTACHMENT_TYPES.register(modEventBus);
     }
